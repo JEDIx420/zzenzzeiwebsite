@@ -310,3 +310,5 @@ export const HomePage: React.FC = () => {
     </div>
   );
 };
+
+// NOTE: The OpenAI API key has been removed for security. Please use an environment variable or backend proxy for API access.
