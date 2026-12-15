@@ -1,10 +1,7 @@
 import React from 'react';
 import { 
   Mail, 
-  Phone, 
   MapPin, 
-  Calendar, 
-  Clock,
   Sparkles
 } from 'lucide-react';
 
@@ -13,14 +10,8 @@ export const ContactPage: React.FC = () => {
     {
       icon: Mail,
       title: 'Email',
-      content: 'hello@zzenzzei.com',
-      link: 'mailto:hello@zzenzzei.com'
-    },
-    {
-      icon: Phone,
-      title: 'Phone',
-      content: '+1 (555) 123-4567',
-      link: 'tel:+15551234567'
+      content: 'jayanand.jayakumar@gmail.com',
+      link: 'mailto:jayanand.jayakumar@gmail.com'
     },
     {
       icon: MapPin,
@@ -28,12 +19,6 @@ export const ContactPage: React.FC = () => {
       content: 'Global Remote Operations',
       link: null
     },
-    {
-      icon: Clock,
-      title: 'Response Time',
-      content: 'Within 24 hours',
-      link: null
-    }
   ];
 
 
@@ -72,17 +57,10 @@ export const ContactPage: React.FC = () => {
                 </div>
 
                 <div className="space-y-4">
-                <p>Book a call through Calendly to discuss your goals. Please leave private business records and customer details out of the booking.</p>
-                <a href="https://calendly.com/zzenzzei" rel="noreferrer" className="btn-primary">Open Calendly</a>
+                <p>Email Jayanand J, founder of zzenzzei. A draft will open in your mail app. Leave out client names and private records.</p>
+                <a href="mailto:jayanand.jayakumar@gmail.com?subject=zzenzzei%20enquiry" rel="noreferrer" className="btn-primary">Email the founder</a>
                 <p><a className="underline" href="/privacy/">Privacy and site use</a></p>
               </div>
-
-                <div className="mt-6 p-4 bg-accent/5 rounded-lg">
-                  <p className="text-sm text-secondary text-center">
-                    🚀 <strong>Guaranteed Response:</strong> Every inquiry receives a detailed response within 24 hours, 
-                    including a preliminary AI audit and strategic recommendations.
-                  </p>
-                </div>
               </div>
             </div>
 
@@ -116,23 +94,6 @@ export const ContactPage: React.FC = () => {
                     );
                   })}
                 </div>
-              </div>
-
-              {/* Calendar Booking */}
-              <div className="card">
-                <h3 className="text-xl font-bold mb-4">Schedule Direct Call</h3>
-                <p className="text-secondary mb-4">
-                  Book a 30-minute strategy session to discuss your AI transformation goals directly.
-                </p>
-                <a
-                  href="https://calendly.com/zzenzzei"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-primary w-full justify-center"
-                >
-                  <Calendar className="mr-2" size={16} />
-                  Book Strategy Call
-                </a>
               </div>
 
               {/* FAQ */}

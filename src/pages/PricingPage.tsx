@@ -288,8 +288,8 @@ export const PricingPage: React.FC = () => {
               </div>
 
               <div className="space-y-4">
-                <p>Book a call through Calendly to discuss your goals. Please leave private business records and customer details out of the booking.</p>
-                <a href="https://calendly.com/zzenzzei" rel="noreferrer" className="btn-primary">Open Calendly</a>
+                <p>Email Jayanand J, founder of zzenzzei. A draft will open in your mail app. Leave out client names and private records.</p>
+                <a href="mailto:jayanand.jayakumar@gmail.com?subject=zzenzzei%20enquiry" rel="noreferrer" className="btn-primary">Email the founder</a>
                 <p><a className="underline" href="/privacy/">Privacy and site use</a></p>
               </div>
 

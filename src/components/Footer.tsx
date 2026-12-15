@@ -38,7 +38,7 @@ export const Footer: React.FC = () => {
   const socialLinks = [
     { name: 'LinkedIn', icon: Linkedin, url: 'https://linkedin.com/company/zzenzzei' },
     { name: 'Twitter', icon: Twitter, url: 'https://twitter.com/zzenzzei' },
-    { name: 'Email', icon: Mail, url: 'mailto:hello@zzenzzei.com' },
+    { name: 'Email', icon: Mail, url: 'mailto:jayanand.jayakumar@gmail.com' },
     { name: 'Phone', icon: Phone, url: 'tel:+1234567890' },
   ];
 
