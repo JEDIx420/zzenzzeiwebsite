@@ -7,7 +7,6 @@ import { ServicesPage } from './pages/ServicesPage';
 import { PricingPage } from './pages/PricingPage';
 import { BlogPage } from './pages/BlogPage';
 import { ContactPage } from './pages/ContactPage';
-import { Chatbot } from './components/Chatbot';
 import './styles/globals.css';
 
 function App() {
@@ -39,7 +38,6 @@ function App() {
           </Routes>
         </main>
         <Footer />
-        <Chatbot />
       </div>
     </Router>
   );

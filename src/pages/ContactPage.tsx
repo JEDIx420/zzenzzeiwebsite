@@ -1,72 +1,14 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { 
   Mail, 
   Phone, 
   MapPin, 
   Calendar, 
-  MessageCircle, 
-  ArrowRight, 
   Clock,
-  CheckCircle,
   Sparkles
 } from 'lucide-react';
 
 export const ContactPage: React.FC = () => {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    company: '',
-    phone: '',
-    service: '',
-    message: '',
-    timeline: '',
-    budget: ''
-  });
-
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSubmitted, setIsSubmitted] = useState(false);
-
-  const services = [
-    'GTM Engineering (GTME)',
-    'Content Strategy (CONT)',
-    'Generative Engine Optimization (GEOO)',
-    'Cold Call Training (CCTR)',
-    'Custom AI Solution',
-    'Full Agentic Transformation'
-  ];
-
-  const timelines = [
-    'Immediate (1-2 weeks)',
-    'Within 1 month',
-    'Within 3 months',
-    'Flexible timing'
-  ];
-
-  const budgets = [
-    '$5,000 - $15,000',
-    '$15,000 - $50,000',
-    '$50,000 - $100,000',
-    '$100,000+'
-  ];
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-    
-    // Simulate form submission
-    await new Promise(resolve => setTimeout(resolve, 2000));
-    
-    setIsSubmitted(true);
-    setIsSubmitting(false);
-  };
-
   const contactInfo = [
     {
       icon: Mail,
@@ -94,42 +36,6 @@ export const ContactPage: React.FC = () => {
     }
   ];
 
-  if (isSubmitted) {
-    return (
-      <div className="min-h-screen pt-16 flex items-center justify-center">
-        <div className="container mx-auto px-4">
-          <div className="max-w-2xl mx-auto text-center">
-            <div className="animate-fade-in">
-              <div className="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-8">
-                <CheckCircle size={48} className="text-green-500" />
-              </div>
-              <h1 className="text-4xl font-bold mb-6">Thank You!</h1>
-              <p className="text-xl text-secondary mb-8">
-                Your request has been submitted successfully. Our Agentic AI team will review your information 
-                and get back to you within 24 hours with a customized strategy proposal.
-              </p>
-              <div className="bg-accent/10 rounded-lg p-6 mb-8">
-                <h3 className="font-semibold mb-2">What happens next?</h3>
-                <ul className="text-left text-secondary space-y-2">
-                  <li>• Initial AI audit of your current systems (24 hours)</li>
-                  <li>• Customized strategy proposal delivery (48 hours)</li>
-                  <li>• Free consultation call scheduling</li>
-                  <li>• Implementation timeline discussion</li>
-                </ul>
-              </div>
-              <button 
-                onClick={() => window.location.href = '/'}
-                className="btn-primary"
-              >
-                Return to Homepage
-                <ArrowRight className="ml-2" size={16} />
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div className="min-h-screen pt-16">
@@ -161,145 +67,15 @@ export const ContactPage: React.FC = () => {
                 <div className="mb-8">
                   <h2 className="text-3xl font-bold mb-4">Get Your Free Agentic Audit</h2>
                   <p className="text-secondary">
-                    Complete this form to receive a comprehensive AI readiness assessment and 
-                    customized strategy proposal for your business.
+                    Discuss a readiness assessment and a proposal for your business.
                   </p>
                 </div>
 
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  <div className="grid md:grid-cols-2 gap-4">
-                    <div className="form-group">
-                      <label className="form-label">Full Name *</label>
-                      <input
-                        type="text"
-                        name="name"
-                        value={formData.name}
-                        onChange={handleChange}
-                        className="form-input"
-                        required
-                      />
-                    </div>
-                    <div className="form-group">
-                      <label className="form-label">Business Email *</label>
-                      <input
-                        type="email"
-                        name="email"
-                        value={formData.email}
-                        onChange={handleChange}
-                        className="form-input"
-                        required
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid md:grid-cols-2 gap-4">
-                    <div className="form-group">
-                      <label className="form-label">Company Name *</label>
-                      <input
-                        type="text"
-                        name="company"
-                        value={formData.company}
-                        onChange={handleChange}
-                        className="form-input"
-                        required
-                      />
-                    </div>
-                    <div className="form-group">
-                      <label className="form-label">Phone Number</label>
-                      <input
-                        type="tel"
-                        name="phone"
-                        value={formData.phone}
-                        onChange={handleChange}
-                        className="form-input"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid md:grid-cols-2 gap-4">
-                    <div className="form-group">
-                      <label className="form-label">Service Interest</label>
-                      <select
-                        name="service"
-                        value={formData.service}
-                        onChange={handleChange}
-                        className="form-input"
-                      >
-                        <option value="">Select a service</option>
-                        {services.map((service) => (
-                          <option key={service} value={service}>
-                            {service}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                    <div className="form-group">
-                      <label className="form-label">Timeline</label>
-                      <select
-                        name="timeline"
-                        value={formData.timeline}
-                        onChange={handleChange}
-                        className="form-input"
-                      >
-                        <option value="">Select timeline</option>
-                        {timelines.map((timeline) => (
-                          <option key={timeline} value={timeline}>
-                            {timeline}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                  </div>
-
-                  <div className="form-group">
-                    <label className="form-label">Investment Range</label>
-                    <select
-                      name="budget"
-                      value={formData.budget}
-                      onChange={handleChange}
-                      className="form-input"
-                    >
-                      <option value="">Select budget range</option>
-                      {budgets.map((budget) => (
-                        <option key={budget} value={budget}>
-                          {budget}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <div className="form-group">
-                    <label className="form-label">Project Details & Goals *</label>
-                    <textarea
-                      name="message"
-                      value={formData.message}
-                      onChange={handleChange}
-                      className="form-input form-textarea"
-                      rows={5}
-                      placeholder="Tell us about your current challenges, goals, and what you hope to achieve with Agentic AI..."
-                      required
-                    ></textarea>
-                  </div>
-
-                  <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="btn-primary w-full text-lg relative overflow-hidden"
-                  >
-                    {isSubmitting ? (
-                      <>
-                        <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white mr-2"></div>
-                        Processing...
-                      </>
-                    ) : (
-                      <>
-                        <Sparkles className="mr-2" size={20} />
-                        Get Free Agentic Audit
-                        <ArrowRight className="ml-2" size={20} />
-                      </>
-                    )}
-                  </button>
-                </form>
+                <div className="space-y-4">
+                <p>Book a call through Calendly to discuss your goals. Please leave private business records and customer details out of the booking.</p>
+                <a href="https://calendly.com/zzenzzei" rel="noreferrer" className="btn-primary">Open Calendly</a>
+                <p><a className="underline" href="/privacy/">Privacy and site use</a></p>
+              </div>
 
                 <div className="mt-6 p-4 bg-accent/5 rounded-lg">
                   <p className="text-sm text-secondary text-center">
@@ -340,18 +116,6 @@ export const ContactPage: React.FC = () => {
                     );
                   })}
                 </div>
-              </div>
-
-              {/* Instant Chat */}
-              <div className="card">
-                <h3 className="text-xl font-bold mb-4">Need Instant Answers?</h3>
-                <p className="text-secondary mb-4">
-                  Chat with our AI assistant for immediate responses about services, pricing, and implementation.
-                </p>
-                <button className="btn-secondary w-full justify-center">
-                  <MessageCircle className="mr-2" size={16} />
-                  Start AI Chat
-                </button>
               </div>
 
               {/* Calendar Booking */}

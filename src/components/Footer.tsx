@@ -102,9 +102,7 @@ export const Footer: React.FC = () => {
             © {currentYear} zzenzzei - All Rights Reserved. Powered by Agentic AI.
           </p>
           <div className="mt-4 md:mt-0 flex space-x-6 text-sm text-secondary">
-            <Link to="/privacy" className="hover:text-accent transition-colors">Privacy Policy</Link>
-            <Link to="/terms" className="hover:text-accent transition-colors">Terms of Service</Link>
-            <Link to="/cookies" className="hover:text-accent transition-colors">Cookie Policy</Link>
+            <a href="/privacy/" className="hover:text-accent transition-colors">Privacy, cookies and site use</a>
           </div>
         </div>
       </div>

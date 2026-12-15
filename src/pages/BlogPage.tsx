@@ -306,35 +306,7 @@ export const BlogPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Newsletter CTA */}
-      <section className="section bg-card">
-        <div className="container mx-auto px-4">
-          <div className="max-w-3xl mx-auto text-center">
-            <h2 className="text-3xl font-bold mb-4">Stay Ahead of the AI Revolution</h2>
-            <p className="text-secondary mb-8">
-              Get exclusive insights, case studies, and strategic frameworks delivered to your inbox. 
-              Join 10,000+ B2B leaders who rely on our AI intelligence.
-            </p>
-            
-            <form className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
-              <input
-                type="email"
-                placeholder="Your business email"
-                className="form-input flex-1"
-                required
-              />
-              <button type="submit" className="btn-primary whitespace-nowrap">
-                Subscribe
-                <ArrowRight className="ml-2" size={16} />
-              </button>
-            </form>
-            
-            <p className="text-xs text-secondary mt-4">
-              🔒 No spam. Unsubscribe anytime. Powered by Agentic AI insights.
-            </p>
-          </div>
-        </div>
-      </section>
+
     </div>
   );
 };

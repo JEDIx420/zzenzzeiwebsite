@@ -270,36 +270,11 @@ export const HomePage: React.FC = () => {
               used by successful B2B companies to scale their pipelines.
             </p>
             
-            <form className="max-w-md mx-auto space-y-4">
-              <div className="form-group">
-                <input
-                  type="text"
-                  placeholder="Your Name"
-                  className="form-input"
-                  required
-                />
+            <div className="space-y-4">
+                <p>Book a call through Calendly to discuss your goals. Please leave private business records and customer details out of the booking.</p>
+                <a href="https://calendly.com/zzenzzei" rel="noreferrer" className="btn-primary">Open Calendly</a>
+                <p><a className="underline" href="/privacy/">Privacy and site use</a></p>
               </div>
-              <div className="form-group">
-                <input
-                  type="email"
-                  placeholder="Business Email"
-                  className="form-input"
-                  required
-                />
-              </div>
-              <div className="form-group">
-                <input
-                  type="text"
-                  placeholder="Company Name"
-                  className="form-input"
-                  required
-                />
-              </div>
-              <button type="submit" className="btn-primary w-full text-lg">
-                <Sparkles className="mr-2" size={20} />
-                Get Free Toolkit
-              </button>
-            </form>
             
             <p className="text-sm text-secondary mt-4">
               🔒 No spam. Unsubscribe anytime. Powered by Agentic AI.

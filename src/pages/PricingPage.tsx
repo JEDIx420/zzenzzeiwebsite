@@ -102,11 +102,6 @@ export const PricingPage: React.FC = () => {
     }
   ];
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    // Handle form submission
-    console.log('Quote request submitted for:', selectedCode);
-  };
 
   return (
     <div className="min-h-screen pt-16">
@@ -292,90 +287,11 @@ export const PricingPage: React.FC = () => {
                 </p>
               </div>
 
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="grid md:grid-cols-2 gap-4">
-                  <div className="form-group">
-                    <label className="form-label">Full Name *</label>
-                    <input type="text" className="form-input" required />
-                  </div>
-                  <div className="form-group">
-                    <label className="form-label">Business Email *</label>
-                    <input type="email" className="form-input" required />
-                  </div>
-                </div>
-
-                <div className="grid md:grid-cols-2 gap-4">
-                  <div className="form-group">
-                    <label className="form-label">Company Name *</label>
-                    <input type="text" className="form-input" required />
-                  </div>
-                  <div className="form-group">
-                    <label className="form-label">Phone Number</label>
-                    <input type="tel" className="form-input" />
-                  </div>
-                </div>
-
-                <div className="form-group">
-                  <label className="form-label">Services of Interest</label>
-                  <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-                    {services.map((service) => (
-                      <label key={service.code} className="flex items-center space-x-2 cursor-pointer">
-                        <input
-                          type="checkbox"
-                          value={service.code}
-                          onChange={(e) => {
-                            if (e.target.checked) {
-                              setSelectedCode(prev => prev ? `${prev}, ${service.code}` : service.code);
-                            } else {
-                              setSelectedCode(prev => prev.replace(service.code, '').replace(/,\s*,/, ',').replace(/^,\s*|,\s*$/, ''));
-                            }
-                          }}
-                          className="w-4 h-4 text-accent border-2 border-primary rounded focus:ring-accent"
-                        />
-                        <span className="text-sm font-medium">{service.code}</span>
-                      </label>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="form-group">
-                  <label className="form-label">Current Monthly Revenue</label>
-                  <select className="form-input">
-                    <option value="">Select range</option>
-                    <option value="0-100k">$0 - $100K</option>
-                    <option value="100k-500k">$100K - $500K</option>
-                    <option value="500k-1m">$500K - $1M</option>
-                    <option value="1m-5m">$1M - $5M</option>
-                    <option value="5m+">$5M+</option>
-                  </select>
-                </div>
-
-                <div className="form-group">
-                  <label className="form-label">Project Goals & Requirements</label>
-                  <textarea 
-                    className="form-input form-textarea" 
-                    placeholder="Describe your specific goals, current challenges, and what you hope to achieve with Agentic AI..."
-                    rows={4}
-                  ></textarea>
-                </div>
-
-                <div className="form-group">
-                  <label className="form-label">Preferred Start Timeline</label>
-                  <select className="form-input">
-                    <option value="">Select timeline</option>
-                    <option value="immediate">Immediate (Within 1-2 weeks)</option>
-                    <option value="month">Within 1 month</option>
-                    <option value="quarter">Within 3 months</option>
-                    <option value="flexible">Flexible timing</option>
-                  </select>
-                </div>
-
-                <button type="submit" className="btn-primary w-full text-lg">
-                  <Sparkles className="mr-2" size={20} />
-                  Request Custom Proposal
-                  <ArrowRight className="ml-2" size={20} />
-                </button>
-              </form>
+              <div className="space-y-4">
+                <p>Book a call through Calendly to discuss your goals. Please leave private business records and customer details out of the booking.</p>
+                <a href="https://calendly.com/zzenzzei" rel="noreferrer" className="btn-primary">Open Calendly</a>
+                <p><a className="underline" href="/privacy/">Privacy and site use</a></p>
+              </div>
 
               <div className="mt-6 p-4 bg-accent/5 rounded-lg">
                 <p className="text-sm text-secondary text-center">
