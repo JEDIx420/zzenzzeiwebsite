@@ -2,13 +2,19 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Calendar, Clock, User, Tag } from 'lucide-react';
 
+// Keep the visitor’s browser on our origin, including when loading stock photos.
+function blogPhoto(id: number) {
+  const source = `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg`;
+  return `/.netlify/images?url=${encodeURIComponent(source)}&w=800`;
+}
+
 export const BlogPage: React.FC = () => {
   const blogPosts = [
     {
       id: 1,
       title: 'The Rise of Agentic AI in B2B Sales: A Complete Guide',
       excerpt: 'Discover how Agentic AI is revolutionizing B2B sales processes with autonomous decision-making, predictive analytics, and intelligent automation systems.',
-      image: 'https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg?auto=compress&cs=tinysrgb&w=800',
+      image: blogPhoto(8386440),
       category: 'AI Strategy',
       author: 'zzenzzei Team',
       date: '2024-12-15',
@@ -19,7 +25,7 @@ export const BlogPage: React.FC = () => {
       id: 2,
       title: 'GTM Engineering: Building Scalable Revenue Systems',
       excerpt: 'Learn how to engineer your go-to-market strategy with AI-powered automation, from lead generation to conversion optimization.',
-      image: 'https://images.pexels.com/photos/5473298/pexels-photo-5473298.jpeg?auto=compress&cs=tinysrgb&w=800',
+      image: blogPhoto(5473298),
       category: 'GTM Strategy',
       author: 'zzenzzei Team',
       date: '2024-12-12',
@@ -30,7 +36,7 @@ export const BlogPage: React.FC = () => {
       id: 3,
       title: 'Generative Engine Optimization: The Future of SEO',
       excerpt: 'Prepare your content strategy for the age of AI search engines and generative responses with advanced GEO techniques.',
-      image: 'https://images.pexels.com/photos/7688336/pexels-photo-7688336.jpeg?auto=compress&cs=tinysrgb&w=800',
+      image: blogPhoto(7688336),
       category: 'SEO & Content',
       author: 'zzenzzei Team',
       date: '2024-12-10',
@@ -41,7 +47,7 @@ export const BlogPage: React.FC = () => {
       id: 4,
       title: 'AI-Powered Cold Calling: Convert More Prospects',
       excerpt: 'Master the art of cold calling with AI conversation intelligence, real-time coaching, and data-driven optimization.',
-      image: 'https://images.pexels.com/photos/7688339/pexels-photo-7688339.jpeg?auto=compress&cs=tinysrgb&w=800',
+      image: blogPhoto(7688339),
       category: 'Sales Training',
       author: 'zzenzzei Team',
       date: '2024-12-08',
@@ -52,7 +58,7 @@ export const BlogPage: React.FC = () => {
       id: 5,
       title: 'Building Autonomous Sales Pipelines with Clay & n8n',
       excerpt: 'Step-by-step guide to creating intelligent automation workflows that scale your outbound efforts exponentially.',
-      image: 'https://images.pexels.com/photos/8439093/pexels-photo-8439093.jpeg?auto=compress&cs=tinysrgb&w=800',
+      image: blogPhoto(8439093),
       category: 'Automation',
       author: 'zzenzzei Team',
       date: '2024-12-05',
@@ -63,7 +69,7 @@ export const BlogPage: React.FC = () => {
       id: 6,
       title: 'ROI Measurement in AI-Driven B2B Marketing',
       excerpt: 'Comprehensive framework for measuring and optimizing the return on investment of your AI marketing initiatives.',
-      image: 'https://images.pexels.com/photos/590016/pexels-photo-590016.jpeg?auto=compress&cs=tinysrgb&w=800',
+      image: blogPhoto(590016),
       category: 'Analytics',
       author: 'zzenzzei Team',
       date: '2024-12-03',
@@ -74,7 +80,7 @@ export const BlogPage: React.FC = () => {
       id: 7,
       title: 'The Psychology of AI-Enhanced Personalization',
       excerpt: 'Understanding how AI-driven personalization affects buyer behavior and decision-making processes in B2B environments.',
-      image: 'https://images.pexels.com/photos/8386422/pexels-photo-8386422.jpeg?auto=compress&cs=tinysrgb&w=800',
+      image: blogPhoto(8386422),
       category: 'Psychology',
       author: 'zzenzzei Team',
       date: '2024-12-01',
@@ -85,7 +91,7 @@ export const BlogPage: React.FC = () => {
       id: 8,
       title: 'Multi-Channel Orchestration with Agentic AI',
       excerpt: 'Coordinate seamless customer experiences across email, social media, phone, and web channels using intelligent agents.',
-      image: 'https://images.pexels.com/photos/7688347/pexels-photo-7688347.jpeg?auto=compress&cs=tinysrgb&w=800',
+      image: blogPhoto(7688347),
       category: 'Orchestration',
       author: 'zzenzzei Team',
       date: '2024-11-28',

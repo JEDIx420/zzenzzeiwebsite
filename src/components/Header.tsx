@@ -10,7 +10,12 @@ export const Header: React.FC = () => {
 
   useEffect(() => {
     // Check for saved theme preference
-    const savedTheme = localStorage.getItem('theme');
+    let savedTheme = null;
+    try {
+      savedTheme = localStorage.getItem('theme');
+    } catch {
+      // A visitor may have disabled site storage.
+    }
     const isDark = savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches);
     setIsDarkMode(isDark);
     
@@ -32,12 +37,11 @@ export const Header: React.FC = () => {
     const newTheme = !isDarkMode;
     setIsDarkMode(newTheme);
     
-    if (newTheme) {
-      document.body.classList.add('dark-mode');
-      localStorage.setItem('theme', 'dark');
-    } else {
-      document.body.classList.remove('dark-mode');
-      localStorage.setItem('theme', 'light');
+    document.body.classList.toggle('dark-mode', newTheme);
+    try {
+      localStorage.setItem('theme', newTheme ? 'dark' : 'light');
+    } catch {
+      // Keep the selected theme for this visit only.
     }
   };
 

@@ -11,12 +11,6 @@ import './styles/globals.css';
 
 function App() {
   useEffect(() => {
-    // Load saved theme
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme === 'dark') {
-      document.body.classList.add('dark-mode');
-    }
-    
     // Reduced motion support
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (reduceMotion.matches) {
